@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze_sales
+    description: Raw landed source extracts from sales, returns, customer, and inventory systems.
+    tables:
+      - name: sales_orders
+        loaded_at_field: _ingested_at_utc
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: sales_order_items
+      - name: customers
+      - name: products
+      - name: returns
+      - name: inventory_snapshots

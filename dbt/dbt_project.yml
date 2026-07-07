@@ -1,0 +1,22 @@
+name: enterprise_sales_revenue_analytics_lakehouse
+version: "1.0.0"
+config-version: 2
+
+profile: enterprise_sales_lakehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  enterprise_sales_revenue_analytics_lakehouse:
+    staging:
+      +materialized: view
+      +schema: stg_sales
+    intermediate:
+      +materialized: table
+      +schema: int_sales
+    marts:
+      +materialized: table
+      +schema: mart_sales

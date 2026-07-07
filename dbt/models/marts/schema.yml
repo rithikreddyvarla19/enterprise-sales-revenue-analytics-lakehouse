@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: Order-line fact table after approved returns are netted out.
+    columns:
+      - name: order_item_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+      - name: net_revenue
+        tests:
+          - not_null
+      - name: gross_margin
+        tests:
+          - not_null
+  - name: dim_customer
+    description: Customer dimension used by Power BI slicers and customer behavior analysis.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique

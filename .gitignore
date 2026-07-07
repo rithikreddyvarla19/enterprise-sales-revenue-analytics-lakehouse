@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Generated local data
+sample_data/generated/
+lake/
+logs/
+*.parquet
+*.snappy.parquet
+*.delta/
+
+# Local secrets and tool state
+.env
+.env.*
+!.env.example
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+airflow.db
+webserver_config.py
+
+# Power BI local artifacts
+*.pbix
+*.pbit
+*.xlsx

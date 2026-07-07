@@ -1,0 +1,12 @@
+enterprise_sales_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: spark
+      method: thrift
+      host: localhost
+      port: 10000
+      schema: analytics
+      threads: 4
+      connect_timeout: 30
+      connect_retries: 3
