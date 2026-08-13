@@ -1,8 +1,6 @@
 # enterprise-sales-revenue-analytics-lakehouse
 
-End-to-end sales revenue analytics lakehouse for a multi-region retailer. The project models the messy part of revenue reporting: late returns, changing customer attributes, channel attribution, inventory snapshots, and the reconciliation work analysts usually do in Excel before an executive KPI deck is trusted.
-
-This is intentionally built as a standalone repository. It is not meant to be a branch or subfolder of another analytics project.
+Models sales, returns, customers, products, and inventory into auditable revenue marts. The locally tested path covers synthetic source generation and pandas reconciliation; Spark, dbt, and Airflow assets require separate runtime environments.
 
 ## Business Problem
 
@@ -77,7 +75,7 @@ Create an environment:
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
 Generate sample data:
@@ -131,6 +129,10 @@ dbt test
 - Synthetic product costs are stable for simplicity. In a real ERP feed, cost history would be handled with an effective-dated dimension.
 - Local Spark jobs write parquet, not Delta, so the project runs without a Databricks cluster. In production I would use Delta Lake tables and optimize high-cardinality joins.
 - The generator intentionally creates late returns, missing promo codes, and a few cancelled orders because clean demos hide the problems analysts actually debug.
+- Pandas reconciliation loads source extracts in memory and is intended for laptop-sized fixtures. Spark is optional for larger data.
+- Local parquet writes are full refreshes and do not provide Delta Lake transactions, schema evolution, or concurrent-write guarantees.
+- The repository does not provision Airflow, a Spark cluster, or cloud storage; those paths need integration tests in their deployment environment.
+- Revenue must remain positive after approved returns. Missing keys, duplicate order-item identifiers, orphan lines, and over-refunds fail explicitly.
 
 ## Debugging Notes
 
