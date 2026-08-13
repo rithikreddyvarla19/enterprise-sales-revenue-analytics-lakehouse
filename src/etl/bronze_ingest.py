@@ -3,7 +3,6 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import current_timestamp, input_file_name, lit
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 LANDING_DIR = PROJECT_ROOT / "sample_data" / "generated" / "landing"
 BRONZE_DIR = PROJECT_ROOT / "lake" / "bronze" / "sales"

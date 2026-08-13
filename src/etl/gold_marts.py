@@ -1,8 +1,17 @@
 from pathlib import Path
 
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, countDistinct, date_trunc, round as spark_round, sum as spark_sum
-
+from pyspark.sql.functions import (
+    col,
+    countDistinct,
+    date_trunc,
+)
+from pyspark.sql.functions import (
+    round as spark_round,
+)
+from pyspark.sql.functions import (
+    sum as spark_sum,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SILVER_DIR = PROJECT_ROOT / "lake" / "silver" / "sales"
@@ -42,13 +51,12 @@ def main() -> None:
         )
     )
 
-    inventory_weekly = (
-        inventory.groupBy("snapshot_date", "region")
-        .agg(
-            spark_sum("available_qty").alias("available_qty"),
-            spark_sum("reorder_point").alias("reorder_point_qty"),
-            spark_sum(col("is_below_reorder_point").cast("int")).alias("sku_region_below_reorder_point"),
-        )
+    inventory_weekly = inventory.groupBy("snapshot_date", "region").agg(
+        spark_sum("available_qty").alias("available_qty"),
+        spark_sum("reorder_point").alias("reorder_point_qty"),
+        spark_sum(col("is_below_reorder_point").cast("int")).alias(
+            "sku_region_below_reorder_point"
+        ),
     )
 
     fct_sales_daily.write.mode("overwrite").parquet(str(GOLD_DIR / "fct_sales_daily"))

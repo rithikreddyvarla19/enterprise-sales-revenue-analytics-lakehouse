@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 GENERATED_DATA_DIR = PROJECT_ROOT / "sample_data" / "generated"
 LANDING_DIR = GENERATED_DATA_DIR / "landing"
